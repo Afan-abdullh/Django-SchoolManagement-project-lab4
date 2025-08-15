@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block pageTitle %}قائمة المعلمين{% endblock %}
+
+{% block content %}
+    <div class="content-section">
+        <h2 class="section-title">قائمة المعلمين</h2>
+        <a href="{% url 'teacher_add' %}" class="btn btn-primary">إضافة معلم جديد</a>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>الاسم الأول</th>
+                    <th>الاسم الأخير</th>
+                    <th>المادة</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in teachers %}
+                <tr>
+                    <td>{{ teacher.f_name }}</td>
+                    <td>{{ teacher.l_name }}</td>
+                    <td>{{ teacher.subject }}</td>
+                    <td>
+                        {% if teacher.status %}
+                            <span class="status status-active">نشط</span>
+                        {% else %}
+                            <span class="status status-inactive">غير نشط</span>
+                        {% endif %}
+                    </td>
+                    <td class="action-buttons">
+                        <a href="{% url 'teacher_edit' teacher.id %}" class="btn btn-edit">تعديل</a>
+                        <a href="{% url 'teacher_delete' teacher.id %}" class="btn btn-delete">حذف</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">لا يوجد معلمين مسجلين.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

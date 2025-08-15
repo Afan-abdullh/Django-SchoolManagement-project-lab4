@@ -1,0 +1,14 @@
+{% load static %}
+<title>School Website</title>
+<header class="header">
+    <div class="logo">
+        <h1>USI</h1>
+    </div>
+    <nav class="nav-bar">
+        <ul>
+        <li><a href="/" class="nav-link">الرئيسية</a></li>
+        <li><a href="{% url 'teacher_list' %}" class="nav-link">المعلمين</a></li>
+        <li><a href="{% url 'student_list' %}" class="nav-link">إدارة الطلاب</a></li>
+        </ul>
+    </nav>
+</header>

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block pageTitle %}تأكيد الحذف{% endblock %}
+
+{% block content %}
+    <div class="content-section form-section">
+        <h2 class="section-title">تأكيد حذف المعلم</h2>
+        <p>هل أنت متأكد من أنك تريد حذف المعلم **{{ teacher.f_name }} {{ teacher.l_name }}**؟</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-delete">تأكيد الحذف</button>
+            <a href="{% url 'teacher_list' %}" class="btn btn-secondary">إلغاء</a>
+        </form>
+    </div>
+{% endblock %}

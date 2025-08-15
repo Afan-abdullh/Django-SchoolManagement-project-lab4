@@ -1,0 +1,25 @@
+# ملفات Python التي يجب تجاهلها
+__pycache__/
+*.pyc
+*.pyo
+
+# البيئة الافتراضية
+my_venv/
+.env
+
+# ملفات قواعد البيانات
+db.sqlite3
+
+# ملفات Django الخاصة بالمستخدم (حساسة)
+/school_project/settings.py
+/school_project/secrets.py # إذا كنت تستخدم ملف منفصل للمفاتيح السرية
+
+# ملفات نظام التشغيل
+.DS_Store
+Thumbs.db
+
+# ملفات الوسائط التي يرفعها المستخدمون
+/media/
+
+# الملفات التي ينتجها VS Code
+.vscode/

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block pageTitle %}{{ page_title }}{% endblock %}
+
+{% block content %}
+    <div class="content-section form-section">
+        <h2 class="section-title">{{ page_title }}</h2>
+        <form method="post" class="main-form">
+            {% csrf_token %}
+            <p>
+                <label for="f_name">الاسم الأول:</label>
+                <input type="text" name="f_name" id="f_name" value="{{ teacher.f_name|default:'' }}" required>
+            </p>
+            <p>
+                <label for="l_name">الاسم الأخير:</label>
+                <input type="text" name="l_name" id="l_name" value="{{ teacher.l_name|default:'' }}" required>
+            </p>
+            <p>
+                <label for="subject">المادة:</label>
+                <input type="text" name="subject" id="subject" value="{{ teacher.subject|default:'' }}" required>
+            </p>
+            <p>
+                <label for="status">الحالة:</label>
+                <input type="checkbox" name="status" id="status" {% if teacher.status %}checked{% endif %}>
+            </p>
+            <button type="submit" class="btn btn-primary">حفظ</button>
+            <a href="{% url 'teacher_list' %}" class="btn btn-secondary">إلغاء</a>
+        </form>
+    </div>
+{% endblock %}
